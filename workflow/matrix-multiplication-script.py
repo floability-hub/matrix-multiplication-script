@@ -64,23 +64,20 @@ def main():
 
     print(f"[manager] Submitted {len(matrix_pairs)} tasks")
 
-    completed_count = 0
-    while not manager.empty():
-        task = manager.wait(5)
-        if not task:
-            continue
+    
+    for task in manager.as_completed(pbar=True):
+        
         if not task.successful() or isinstance(task.output, Exception):
             raise RuntimeError(f"Task {task.id} failed: {task.result}")
 
         name_a, name_b, shape, norm = task.output
-        completed_count += 1
+        
         print(
-            f"[done {completed_count:02d}/{len(matrix_pairs)}] "
+            f"[Task {task.id} successful:  "
             f"{name_a} × {name_b} = {shape[0]}×{shape[1]} matrix; "
             f"norm={norm:,.4f}"
         )
 
-    print(f"[manager] Completed all {completed_count} tasks")
 
 
 if __name__ == "__main__":

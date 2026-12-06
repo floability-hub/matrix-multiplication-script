@@ -4,4 +4,4 @@ channels:
 dependencies:
   - python=3.12
   - numpy=2.4.3
-  - ndcctools=7.17.1
+  - ndcctools=7.17.7
